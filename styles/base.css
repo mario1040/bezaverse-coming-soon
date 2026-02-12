@@ -1,0 +1,45 @@
+:root {
+  --background: #ffffff;
+  --foreground: #000000;
+}
+
+/* dark is the theme class applied by next-themes (attribute="class") */
+.dark {
+  --background: #000000;
+  --foreground: #ffffff;
+}
+
+html, body {
+  background-color: var(--background) !important;
+  color: var(--foreground) !important;
+  margin: 0;
+  padding: 0;
+  max-width: 100vw;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  transition: background-color 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  transition: filter 0.3s ease;
+}
+
+/* Ensure the 3D canvas covers the screen with no white gaps */
+canvas.planet-3D {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background: transparent;
+  z-index: 1;
+}
