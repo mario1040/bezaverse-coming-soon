@@ -1,3 +1,4 @@
+export const dynamic = 'force-static' // السطر ده هو اللي هيحل المشكلة
 import { MetadataRoute } from 'next'
 
 // تعريف الدومين الأساسي كمتغير عشان لو حبيت تستخدمه في صفحات كتير الكود يبقى نظيف
