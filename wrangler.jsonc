@@ -5,6 +5,6 @@
     "nodejs_compat"
   ],
   "assets": {
-    "directory": "./out" 
+    "directory": "./.next" 
   }
 }
