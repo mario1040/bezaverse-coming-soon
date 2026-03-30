@@ -1,19 +1,18 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: "export", // السطر ده هو سر النجاح
+  output: "export",
   images: {
-    unoptimized: true, // عشان كلوفلير يعرض الصور بدون مشاكل
+    unoptimized: true,
   },
-  turbopack: {
-    rules: {
-      "*.{glsl,vs,fs,vert,frag}": {
-        loaders: ["raw-loader"],
-        as: "*.js",
-      },
-    },
+  webpack: (config) => {
+    // السطرين دول هم اللي هيخلوا Webpack يفهم ملفات الـ 3D
+    config.module.rules.push({
+      test: /\.(glsl|vs|fs|vert|frag)$/,
+      use: ["raw-loader"],
+    });
+    return config;
   },
-  reactCompiler: true,
 };
 
 export default nextConfig;
