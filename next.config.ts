@@ -1,23 +1,27 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // أضف السطر ده عشان كلاودفلير يرفع الملفات كـ Static
-  output: 'export', 
-  
-  // السطر ده مهم عشان لو فيه صور مستخدمة بـ next/image
-  images: {
-    unoptimized: true,
+  // 1. إعدادات Webpack (ضرورية جداً لنجاح رفع الموقع Production Build)
+  webpack: (config) => {
+    config.module.rules.push({
+      test: /\.(glsl|vs|fs|vert|frag)$/,
+      type: "asset/source",
+    });
+    return config;
   },
 
-  turbopack: {
-    rules: {
-      "*.{glsl,vs,fs,vert,frag}": {
-        loaders: ["raw-loader"],
-        as: "*.js",
+  // 2. إعدادات Next.js التجريبية (Turbopack + React Compiler)
+  experimental: {
+    reactCompiler: true,
+    turbo: {
+      rules: {
+        "*.{glsl,vs,fs,vert,frag}": {
+          loaders: ["raw-loader"],
+          as: "*.js",
+        },
       },
     },
   },
-  reactCompiler: true,
 };
 
 export default nextConfig;
