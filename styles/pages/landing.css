@@ -80,3 +80,118 @@
 .page {
   transition: background-color 1s ease;
 }
+/* ========================================= */
+/* 1. إعدادات النيازك المتعددة (Meteors) */
+/* ========================================= */
+.space-elements-container {
+  pointer-events: none;
+}
+
+.meteor {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.5);
+  opacity: 0;
+}
+
+.meteor::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 80px;
+  height: 1px;
+  background: linear-gradient(to right, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 100%);
+}
+
+@keyframes meteorShower {
+  0% { opacity: 0; transform: translate(0, 0) rotate(-45deg); }
+  5% { opacity: 1; }
+  15% { opacity: 0; transform: translate(100vw, 100vh) rotate(-45deg); }
+  100% { opacity: 0; transform: translate(100vw, 100vh) rotate(-45deg); }
+}
+
+/* توزيع النيازك عشوائياً */
+.m-1 { top: -50px; left: 10%; animation: meteorShower 7s linear infinite 1s; }
+.m-2 { top: -50px; left: 50%; width: 3px; height: 3px; animation: meteorShower 9s linear infinite 4s; } /* نيزك أطول وأبطأ */
+.m-3 { top: -50px; left: 80%; animation: meteorShower 5s linear infinite 7s; }
+.m-4 { top: 30%; left: -50px; animation: meteorShower 8s linear infinite 2.5s; }
+
+/* ========================================= */
+/* 2. إعدادات الصواريخ المتعددة (Rockets) */
+/* ========================================= */
+.rocket {
+  position: absolute;
+  width: 40px;
+  height: 80px;
+  opacity: 0;
+  filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.5));
+}
+
+/* تصميم جسم الصاروخ (ثابت لكل الصواريخ) */
+.rocket-body {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 25px; height: 60px; background: #e2e8f0;
+  border-radius: 50% 50% 10% 10%; border: 1px solid rgba(0,0,0,0.1); overflow: hidden;
+}
+.rocket-body::before, .rocket-body::after {
+  content: ''; position: absolute; bottom: 0; width: 15px; height: 25px; background: #94a3b8; border-radius: 5px 5px 0 0; z-index: -1;
+}
+.rocket-body::before { left: -12px; transform: skewY(-20deg); }
+.rocket-body::after { right: -12px; transform: skewY(20deg); }
+.rocket-window {
+  position: absolute; top: 15px; left: 50%; transform: translateX(-50%);
+  width: 10px; height: 10px; background: #0ea5e9; border-radius: 50%; border: 2px solid #fff; box-shadow: inset 0 0 4px rgba(0,0,0,0.5);
+}
+.rocket-flame {
+  position: absolute; bottom: -30px; left: 50%; transform: translateX(-50%);
+  width: 12px; height: 35px;
+  background: linear-gradient(to bottom, #fbbf24 0%, #f97316 50%, rgba(249, 115, 22, 0) 100%);
+  border-radius: 0 0 50% 50%;
+  box-shadow: 0 0 15px 4px rgba(251, 191, 36, 0.8), 0 10px 20px 2px rgba(249, 115, 22, 0.6);
+  animation: flameFlicker 0.1s ease-in-out infinite alternate;
+}
+
+@keyframes flameFlicker {
+  0% { transform: translateX(-50%) scaleY(1); opacity: 0.9; }
+  100% { transform: translateX(-50%) scaleY(1.1); opacity: 1; }
+}
+
+/* ========================================= */
+/* 3. مسارات الصواريخ العشوائية */
+/* ========================================= */
+
+/* صاروخ 1: من أسفل اليسار لأعلى اليمين */
+.r-1 { animation: flyOne 18s linear infinite 2s; }
+@keyframes flyOne {
+  0% { opacity: 0; transform: translate(-10vw, 110vh) rotate(45deg) scale(0.8); }
+  5% { opacity: 1; }
+  25% { opacity: 0; transform: translate(110vw, -10vh) rotate(45deg) scale(1); }
+  100% { opacity: 0; }
+}
+
+/* صاروخ 2: من أسفل اليمين لأعلى اليسار (حجم أصغر) */
+.r-2 { animation: flyTwo 22s linear infinite 9s; }
+@keyframes flyTwo {
+  0% { opacity: 0; transform: translate(110vw, 110vh) rotate(-45deg) scale(0.6); }
+  5% { opacity: 1; }
+  25% { opacity: 0; transform: translate(-10vw, -10vh) rotate(-45deg) scale(0.7); }
+  100% { opacity: 0; }
+}
+
+/* صاروخ 3: من منتصف اليسار لأعلى اليمين بشكل حاد */
+.r-3 { animation: flyThree 25s linear infinite 16s; }
+@keyframes flyThree {
+  0% { opacity: 0; transform: translate(-10vw, 60vh) rotate(60deg) scale(0.9); }
+  5% { opacity: 1; }
+  25% { opacity: 0; transform: translate(110vw, -30vh) rotate(60deg) scale(1.1); }
+  100% { opacity: 0; }
+}
+
+/* الوضع الفاتح */
+[data-theme='light'] .rocket { filter: drop-shadow(0 0 5px rgba(59, 130, 246, 0.3)); opacity: 0.8; }
+[data-theme='light'] .rocket-body { background: #cbd5e1; }
+[data-theme='light'] .meteor { opacity: 0.5; box-shadow: 0 0 5px 1px rgba(255, 255, 255, 0.3); }

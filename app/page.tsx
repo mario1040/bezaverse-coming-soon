@@ -27,6 +27,38 @@ export default function Home() {
       
       <section className="hero_main relative min-h-screen flex items-center justify-center">
         
+        {/* ========================================= */}
+        {/* حاوية عناصر الفضاء (نيازك + صواريخ) */}
+        {/* ========================================= */}
+        <div className="space-elements-container absolute inset-0 z-5 pointer-events-none overflow-hidden">
+          
+          {/* 4 نيازك بأشكال وتوقيتات مختلفة */}
+          <div className="meteor m-1"></div>
+          <div className="meteor m-2"></div>
+          <div className="meteor m-3"></div>
+          <div className="meteor m-4"></div>
+
+          {/* صاروخ 1: من أسفل اليسار لأعلى اليمين */}
+          <div className="rocket r-1">
+            <div className="rocket-body"><div className="rocket-window"></div></div>
+            <div className="rocket-flame"></div>
+          </div>
+
+          {/* صاروخ 2: من أسفل اليمين لأعلى اليسار (حجم أصغر) */}
+          <div className="rocket r-2">
+            <div className="rocket-body"><div className="rocket-window"></div></div>
+            <div className="rocket-flame"></div>
+          </div>
+
+          {/* صاروخ 3: من منتصف اليسار لأعلى اليمين (زاوية حادة) */}
+          <div className="rocket r-3">
+            <div className="rocket-body"><div className="rocket-window"></div></div>
+            <div className="rocket-flame"></div>
+          </div>
+
+        </div>
+        {/* ========================================= */}
+
         <div className="content relative z-10 text-center pointer-events-none">
           <motion.h1 
             className="flex flex-wrap justify-center text-8xl md:text-[12rem] font-black tracking-tighter leading-none "
