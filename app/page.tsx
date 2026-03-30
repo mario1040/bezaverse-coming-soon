@@ -28,9 +28,8 @@ export default function Home() {
       <section className="hero_main relative min-h-screen flex items-center justify-center">
         
         <div className="content relative z-10 text-center pointer-events-none">
-          {/* اسم الشركة بتأثير إبداعي */}
           <motion.h1 
-            className="flex flex-wrap justify-center text-8xl md:text-[12rem] font-black tracking-tighter leading-none"
+            className="flex flex-wrap justify-center text-8xl md:text-[12rem] font-black tracking-tighter leading-none "
           >
             {companyName.split("").map((letter, index) => (
               <motion.span
@@ -42,14 +41,14 @@ export default function Home() {
                   delay: index * 0.1,
                   ease: [0.2, 0.65, 0.3, 0.9],
                 }}
-                className="inline-block transition-all duration-500 hover:text-blue-500 pointer-events-auto cursor-default text-glow"
+                style={{ animationDelay: `${index * 0.15}s` }}
+                className="inline-block transition-all duration-500 pointer-events-auto cursor-default text-glow"
               >
                 {letter}
               </motion.span>
             ))}
           </motion.h1>
 
-          {/* النص الفرعي مع أنيميشن هادئ */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -57,8 +56,8 @@ export default function Home() {
             className="mt-8 space-y-4"
           >
             <p className="max-w-xl mx-auto text-lg md:text-xl font-light tracking-wide text-white/50 uppercase">
-              AI agents that actually bring value to businesses and <br />
-              <span className="text-white">elevate workers productivity.</span>
+              We create AI-powered solutions that simplify operations and elevate performance.
+              Built for businesses ready to scale with precision and confidence.
             </p>
 
             <motion.button 
@@ -66,18 +65,16 @@ export default function Home() {
               whileTap={{ scale: 0.95 }}
               className="cta_btn mt-10 px-12 py-4 bg-white text-black rounded-full font-bold uppercase tracking-widest text-xs transition-all hover:bg-blue-500 hover:text-white"
             >
-              Get Started
+              Coming Soon
             </motion.button>
           </motion.div>
         </div>
 
-        {/* الكوكب والنجوم في الخلفية */}
         <canvas className="planet-3D" />
         
         <ScrollIndicator />
       </section>
 
-      {/* سيكشن إضافي لضمان السكرول */}
       <section className="h-screen bg-black" />
     </div>
   );
